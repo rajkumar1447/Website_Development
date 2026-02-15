@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ website_title }}</title>
+    
+    <!-- Dynamic Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family={{ config.theme.font_family|replace(' ', '+') }}:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    
+    <style>
+        :root {
+            --primary: {{ config.theme.primary_color }};
+            --secondary: {{ config.theme.secondary_color }};
+            --bg-color: {{ config.theme.bg_color }};
+            --text-main: {{ config.theme.text_color }};
+        }
+
+        body {
+            font-family: '{{ config.theme.font_family }}', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+        }
+
+        .btn-custom {
+            background-color: var(--primary);
+            color: white;
+            transition: all 0.3s ease;
+            {{ config.theme.button_style }}
+        }
+
+        .btn-custom:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body x-data="shopApp()" x-init="initApp()" x-cloak>
+
+    <!-- HEADER -->
+   {% if config.layout.navbar_style == "transparent" %}
+    <nav class="absolute top-0 w-full z-50 text-white">
+    {% elif config.layout.navbar_style == "centered" %}
+    <nav class="bg-white shadow-sm">
+    {% else %}
+    <nav class="bg-white/95 backdrop-blur shadow-sm sticky top-0 z-50">
+    {% endif %}
+
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-bold">{{ website_title }}</a>
+
+            <div class="flex items-center space-x-6">
+                <a href="#home" class="hover:text-[var(--primary)]">Home</a>
+                <a href="#wishlist" class="hover:text-[var(--primary)]">Wishlist</a>
+                <a href="#cart" class="hover:text-[var(--primary)]">Cart (<span x-text="cartCount"></span>)</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="min-h-screen pb-20">
+
+        <!-- 1. HOME VIEW -->
+        <div x-show="view === 'home'" x-transition.opacity>
+
+            {% for section in config.sections_order %}
+
+                {% if section == "hero" %}
+                    {% include "sections/hero_" + config.layout.hero_style + ".html" %}
+                {% endif %}
+
+                {% if section == "featured_products" %}
+                <div id="products" class="container mx-auto px-6 py-16">
+                    <h2 class="text-3xl font-bold mb-10">Featured Products</h2>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-{{ config.layout.grid_columns }} gap-8">
+                        {% for product in products %}
+
+                            {% if config.layout.product_card_style == "overlay" %}
+                                {% include "components/card_overlay.html" %}
+                            {% elif config.layout.product_card_style == "minimal" %}
+                                {% include "components/card_minimal.html" %}
+                            {% else %}
+                                {% include "components/card_classic.html" %}
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if section == "footer" %}
+                    {% include "sections/footer.html" %}
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+        <!-- 2. PRODUCT DETAILS VIEW -->
+        <div x-show="view === 'product'" x-transition.opacity class="container mx-auto px-6 py-10">
+            <a href="#home" class="inline-block mb-6 text-gray-500 hover:text-black">&larr; Back to Shop</a>
+            
+            <template x-if="activeProduct">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 bg-white p-8 rounded-2xl shadow-sm">
+                    <div class="bg-gray-100 rounded-xl flex items-center justify-center p-4">
+                        <img :src="activeProduct.image_url" class="max-h-[500px] w-full object-contain">
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4" x-text="activeProduct.title"></h1>
+                        <p class="text-gray-600 mb-6">Premium quality product from {{ website_title }}.</p>
+                        
+                        <div class="flex items-center gap-4 mb-8">
+                            <span class="text-4xl font-bold text-gray-900">₹<span x-text="activeProduct.special_price"></span></span>
+                            <span class="text-xl text-gray-400 line-through">₹<span x-text="activeProduct.mrp_price"></span></span>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <button @click="addToCart(activeProduct.id)" class="btn-custom px-8 py-4 text-lg font-bold flex-1 {{ config.theme.border_radius }}">Add to Cart</button>
+                            <button @click="addToWishlist(activeProduct.id)" class="px-4 border rounded hover:text-red-500">❤</button>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+
+        <!-- 3. CART VIEW -->
+        <div x-show="view === 'cart'" x-transition.opacity class="container mx-auto px-6 py-10">
+            <h2 class="text-3xl font-bold mb-8">Shopping Cart</h2>
+            
+            <template x-if="cartItems.length === 0">
+                <div class="text-center py-20 bg-white rounded-xl shadow-sm">
+                    <p class="text-gray-500 text-lg mb-4">Your cart is empty.</p>
+                    <a href="#home" class="btn-custom px-6 py-2 rounded inline-block">Start Shopping</a>
+                </div>
+            </template>
+
+            <div class="flex flex-col lg:flex-row gap-8" x-show="cartItems.length > 0">
+                <div class="flex-1 bg-white rounded-xl shadow-sm overflow-hidden">
+                    <template x-for="item in cartItems" :key="item.cart_id">
+                        <div class="flex items-center p-6 border-b border-gray-100">
+                            <img :src="item.product.image_url" class="w-20 h-20 object-cover rounded bg-gray-50">
+                            <div class="ml-4 flex-1">
+                                <h4 class="font-bold text-gray-800" x-text="item.product.title"></h4>
+                                <p class="text-sm text-gray-500">Qty: <span x-text="item.quantity"></span></p>
+                            </div>
+                            <div class="text-right">
+                                <p class="font-bold text-lg">₹<span x-text="(item.product.special_price * item.quantity).toFixed(2)"></span></p>
+                                <button @click="removeFromCart(item.product_id)" class="text-sm text-red-500 hover:underline">Remove</button>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+                <div class="lg:w-1/3">
+                    <div class="bg-white p-6 rounded-xl shadow-sm sticky top-24">
+                        <h3 class="font-bold text-lg mb-4">Summary</h3>
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-bold text-xl">Total</span>
+                            <span class="font-bold text-xl text-[var(--primary)]">₹<span x-text="cartTotal"></span></span>
+                        </div>
+                        <a href="#checkout" class="block text-center w-full btn-custom py-3 font-bold {{ config.theme.border_radius }}">Proceed to Checkout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. WISHLIST VIEW -->
+        <div x-show="view === 'wishlist'" x-transition.opacity class="container mx-auto px-6 py-10">
+            <h2 class="text-3xl font-bold mb-8">My Wishlist</h2>
+            <template x-if="wishlistItems.length === 0">
+                <div class="text-center py-20 bg-white rounded-xl shadow-sm">
+                    <p class="text-gray-500 mb-4">Your wishlist is empty.</p>
+                    <a href="#home" class="text-[var(--primary)] font-bold hover:underline">Browse Products</a>
+                </div>
+            </template>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <template x-for="item in wishlistItems" :key="item.wishlist_id">
+                    <div class="bg-white p-4 rounded-xl shadow-sm relative">
+                        <button @click="removeFromWishlist(item.product_id)" class="absolute top-2 right-2 text-gray-400 hover:text-red-500">×</button>
+                        <img :src="item.product.image_url" class="w-full h-40 object-cover rounded mb-4">
+                        <h4 class="font-bold text-gray-800 truncate" x-text="item.product.title"></h4>
+                        <p class="text-[var(--primary)] font-bold mb-3">₹<span x-text="item.product.special_price"></span></p>
+                        <button @click="addToCart(item.product_id)" class="w-full py-2 bg-gray-900 text-white text-sm rounded">Move to Cart</button>
+                    </div>
+                </template>
+            </div>
+        </div>
+
+        <!-- 5. CHECKOUT VIEW -->
+        <div x-show="view === 'checkout'" x-transition.opacity class="container mx-auto px-6 py-10">
+            <div class="max-w-xl mx-auto bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+                <h2 class="text-2xl font-bold text-center mb-6">Checkout</h2>
+                <div class="space-y-4">
+                    <input type="text" placeholder="Full Name" class="w-full p-3 border rounded bg-gray-50">
+                    <input type="text" placeholder="Address" class="w-full p-3 border rounded bg-gray-50">
+                </div>
+                <div class="mt-8 border-t pt-6">
+                    <div class="flex justify-between items-center text-lg font-bold mb-6">
+                        <span>Total</span>
+                        <span>₹<span x-text="cartTotal"></span></span>
+                    </div>
+                    <button @click="processCheckout()" class="w-full bg-black text-white py-4 rounded-lg font-bold">Place Order</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Make Products available to JS
+        const staticProducts = [
+            {% for p in products %}
+            {
+                id: {{ p.id }},
+                title: "{{ p.title|escape }}",
+                mrp_price: {{ p.mrp_price }},
+                special_price: {{ p.special_price }},
+                image_url: "{{ p.image_url }}"
+            },
+            {% endfor %}
+        ];
+
+        function shopApp() {
+            return {
+                view: 'home',
+                slug: "{{ website_slug }}",
+                cartItems: [],
+                cartCount: 0,
+                cartTotal: 0,
+                wishlistItems: [],
+                wishlistCount: 0,
+                activeProduct: null,
+
+                initApp() {
+                    // 1. Fetch Data
+                    this.fetchCart();
+                    this.fetchWishlist();
+                    
+                    // 2. Handle URL Hash (Routing)
+                    this.handleHashChange();
+                    window.addEventListener('hashchange', () => this.handleHashChange());
+                },
+
+                handleHashChange() {
+                    const hash = window.location.hash;
+                    if (hash === '#cart') this.view = 'cart';
+                    else if (hash === '#wishlist') this.view = 'wishlist';
+                    else if (hash === '#checkout') this.view = 'checkout';
+                    else if (hash.startsWith('#product-')) {
+                        const pid = parseInt(hash.replace('#product-', ''));
+                        this.loadProduct(pid);
+                    } else {
+                        this.view = 'home';
+                    }
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                },
+
+                loadProduct(id) {
+                    // Find product from static list or fetch API if needed
+                    this.activeProduct = staticProducts.find(p => p.id === id);
+                    if(this.activeProduct) this.view = 'product';
+                },
+
+                // API CALLS
+                async fetchCart() {
+                    try {
+                        const res = await fetch(`/${this.slug}/cart`);
+                        const data = await res.json();
+                        this.cartItems = data.cart || [];
+                        this.cartCount = data.total_items || 0;
+                        this.cartTotal = data.total_price || 0;
+                    } catch(e) {}
+                },
+
+                async addToCart(pid) {
+                    try {
+                        const res = await fetch(`/${this.slug}/cart/${pid}`, { method: 'POST' });
+                        const data = await res.json();
+                        if(data.success) {
+                            this.fetchCart();
+                            alert("Added to Cart!");
+                        }
+                    } catch(e) {}
+                },
+
+                async removeFromCart(pid) {
+                    await fetch(`/${this.slug}/cart/${pid}`, { method: 'DELETE' });
+                    this.fetchCart();
+                },
+
+                async fetchWishlist() {
+                    try {
+                        const res = await fetch(`/${this.slug}/wishlist`);
+                        const data = await res.json();
+                        this.wishlistItems = data.wishlist || [];
+                        this.wishlistCount = data.total_items || 0;
+                    } catch(e) {}
+                },
+
+                async addToWishlist(pid) {
+                    try {
+                        const res = await fetch(`/${this.slug}/wishlist/${pid}`, { method: 'POST' });
+                        const data = await res.json();
+                        if(data.success) {
+                            this.fetchWishlist();
+                            alert("Added to Wishlist!");
+                        }
+                    } catch(e) {}
+                },
+
+                async removeFromWishlist(pid) {
+                    await fetch(`/${this.slug}/wishlist/${pid}`, { method: 'DELETE' });
+                    this.fetchWishlist();
+                },
+
+                async processCheckout() {
+                    await fetch(`/${this.slug}/checkout`, { method: 'POST' });
+                    alert("Order Placed Successfully!");
+                    this.cartItems = [];
+                    this.cartCount = 0;
+                    this.cartTotal = 0;
+                    window.location.hash = '#home';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

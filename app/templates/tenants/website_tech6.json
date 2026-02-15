@@ -1,0 +1,33 @@
+{
+  "brand_personality": "edgy",
+  "theme": {
+    "primary_color": "#8e24aa",
+    "secondary_color": "#4caf50",
+    "bg_color": "#2c2c2c",
+    "text_color": "#ffffff",
+    "font_family": "Montserrat, sans-serif",
+    "border_radius": "10px",
+    "card_shadow": "0 0 10px rgba(0, 0, 0, 0.2)",
+    "button_style": "outline"
+  },
+  "layout": {
+    "type": "masonry",
+    "navbar_style": "transparent",
+    "hero_style": "split-screen",
+    "product_card_style": "overlay",
+    "grid_columns": 4
+  },
+  "hero_image": "https://source.unsplash.com/1600x900/?football-stadium-night-game",
+  "sections_order": [
+    "hero",
+    "featured_products",
+    "about",
+    "blog",
+    "footer"
+  ],
+  "content": {
+    "hero_headline": "Game On",
+    "hero_subheadline": "Get ready for the ultimate football experience",
+    "cta_text": "Shop Now"
+  }
+}

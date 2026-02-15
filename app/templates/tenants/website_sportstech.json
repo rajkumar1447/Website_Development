@@ -1,0 +1,31 @@
+{
+  "brand_personality": "adventurous",
+  "theme": {
+    "primary_color": "#8B0A1A",
+    "secondary_color": "#6495ED",
+    "bg_color": "#F7F7F7",
+    "text_color": "#2F4F4F",
+    "font_family": "Roboto Condensed",
+    "border_radius": "10px",
+    "card_shadow": "0 0 10px rgba(0,0,0,0.2)",
+    "button_style": "rounded"
+  },
+  "layout": {
+    "type": "grid",
+    "navbar_style": "transparent",
+    "hero_style": "split-screen",
+    "product_card_style": "overlay",
+    "grid_columns": 2
+  },
+  "hero_image": "https://picsum.photos/2000/1000?random=1234567890&category=cricket",
+  "sections_order": [
+    "hero",
+    "featured_products",
+    "footer"
+  ],
+  "content": {
+    "hero_headline": "Unleash Your Cricket Spirit",
+    "hero_subheadline": "Gear up with the latest technology and take your game to the next level",
+    "cta_text": "Explore Now"
+  }
+}

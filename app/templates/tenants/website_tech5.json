@@ -1,0 +1,31 @@
+{
+  "brand_personality": "futuristic",
+  "theme": {
+    "primary_color": "#8e44ad",
+    "secondary_color": "#f7dc6f",
+    "bg_color": "#2c3e50",
+    "text_color": "#ecf0f1",
+    "font_family": "Montserrat",
+    "border_radius": "10px",
+    "card_shadow": "0 0 10px rgba(0, 0, 0, 0.2)",
+    "button_style": "rounded"
+  },
+  "layout": {
+    "type": "masonry",
+    "navbar_style": "solid",
+    "hero_style": "split-screen",
+    "product_card_style": "overlay",
+    "grid_columns": 2
+  },
+  "hero_image": "https://source.unsplash.com/1600x900/?smartwatch-tech-futuristic",
+  "sections_order": [
+    "hero",
+    "featured_products",
+    "footer"
+  ],
+  "content": {
+    "hero_headline": "Upgrade Your Time",
+    "hero_subheadline": "Discover the latest smartwatches at Tech5",
+    "cta_text": "Explore Now"
+  }
+}

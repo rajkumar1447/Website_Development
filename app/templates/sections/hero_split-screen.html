@@ -1,0 +1,32 @@
+<section class="min-h-screen grid grid-cols-1 md:grid-cols-2">
+
+    <!-- LEFT CONTENT -->
+    <div class="flex items-center justify-center p-16"
+         style="background-color: {{ config.theme.primary_color }};
+                color: {{ config.theme.text_color }};">
+
+        <div>
+            <h1 class="text-5xl font-bold mb-6">
+                {{ config.content.hero_headline }}
+            </h1>
+
+            <p class="text-xl mb-8">
+                {{ config.content.hero_subheadline }}
+            </p>
+
+            <a href="#products"
+               class="px-6 py-3 font-semibold {{ config.theme.border_radius }}"
+               style="background-color: {{ config.theme.secondary_color }};
+                      color: {{ config.theme.bg_color }};">
+                {{ config.content.cta_text }}
+            </a>
+        </div>
+    </div>
+
+    <!-- RIGHT IMAGE (DYNAMIC) -->
+    <div class="hidden md:block bg-cover bg-center"
+         style="background-image: url('{{ config.hero_image if config.hero_image else
+            "https://source.unsplash.com/1600x900/?"+website_slug }}');">
+    </div>
+
+</section>

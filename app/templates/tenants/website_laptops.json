@@ -1,0 +1,30 @@
+{
+  "brand_personality": "modern",
+  "theme": {
+    "primary_color": "#111111",
+    "secondary_color": "#ff6600",
+    "bg_color": "#ffffff",
+    "text_color": "#111111",
+    "font_family": "Inter",
+    "border_radius": "rounded-xl",
+    "card_shadow": "shadow-md",
+    "button_style": ""
+  },
+  "layout": {
+    "type": "modern",
+    "navbar_style": "solid",
+    "hero_style": "centered",
+    "product_card_style": "classic",
+    "grid_columns": 4
+  },
+  "sections_order": [
+    "hero",
+    "featured_products",
+    "footer"
+  ],
+  "content": {
+    "hero_headline": "Welcome to Laptops",
+    "hero_subheadline": "Best Laptops",
+    "cta_text": "Shop Now"
+  }
+}

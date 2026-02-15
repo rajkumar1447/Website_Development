@@ -1,0 +1,32 @@
+{
+  "brand_personality": "Bold and Innovative",
+  "theme": {
+    "primary_color": "#8e44ad",
+    "secondary_color": "#f7dc6f",
+    "bg_color": "#2c3e50",
+    "text_color": "#ecf0f1",
+    "font_family": "Montserrat, sans-serif",
+    "border_radius": "10px",
+    "card_shadow": "0 0 10px rgba(0, 0, 0, 0.2)",
+    "button_style": "flat"
+  },
+  "layout": {
+    "type": "masonry",
+    "navbar_style": "solid",
+    "hero_style": "split-screen",
+    "product_card_style": "overlay",
+    "grid_columns": 3
+  },
+  "hero_image": "https://source.unsplash.com/1600x900/?camera,photography,equipment",
+  "sections_order": [
+    "hero",
+    "featured_products",
+    "about",
+    "footer"
+  ],
+  "content": {
+    "hero_headline": "Capture Life's Moments",
+    "hero_subheadline": "Explore the latest cameras and photography equipment at Tech4",
+    "cta_text": "Discover Now"
+  }
+}

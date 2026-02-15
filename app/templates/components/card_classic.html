@@ -1,0 +1,14 @@
+<div class="border p-4 {{ config.theme.border_radius }} cursor-pointer"
+     @click="window.location.hash = 'product-{{ product.id }}'">
+
+    <img src="{{ product.image_url }}"
+         class="w-full h-52 object-cover mb-3">
+
+    <h3 class="font-medium">
+        {{ product.title }}
+    </h3>
+
+    <p class="font-bold mt-2 text-[var(--primary)]">
+        ₹{{ product.special_price }}
+    </p>
+</div>

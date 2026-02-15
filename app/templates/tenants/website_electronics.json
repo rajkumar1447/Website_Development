@@ -1,0 +1,20 @@
+{
+  "theme": {
+    "primary_color": "#000000",
+    "secondary_color": "#ff6600",
+    "font": "Arial"
+  },
+  "content": {
+    "website_name": "Electronics",
+    "category": "Electronics",
+    "subcategory": "Laptops",
+    "hero_headline": "Best Electronics Collection",
+    "hero_subtext": "Latest Laptops at best prices",
+    "cta_text": "Shop Now"
+  },
+  "layout": {
+    "show_filters": true,
+    "show_sort": true,
+    "grid_columns": 4
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "brand_personality": "edgy",
+  "theme": {
+    "primary_color": "#8e44ad",
+    "secondary_color": "#2ecc71",
+    "bg_color": "#212121",
+    "text_color": "#ffffff",
+    "font_family": "Montserrat, sans-serif",
+    "border_radius": "10px",
+    "card_shadow": "0 0 10px rgba(0,0,0,0.2)",
+    "button_style": "outlined"
+  },
+  "layout": {
+    "type": "masonry",
+    "navbar_style": "solid",
+    "hero_style": "split-screen",
+    "product_card_style": "overlay",
+    "grid_columns": 4
+  },
+  "hero_image": "https://source.unsplash.com/1600x900/?camera,tech,lens",
+  "sections_order": [
+    "hero",
+    "featured_products",
+    "about",
+    "footer"
+  ],
+  "content": {
+    "hero_headline": "Capture the Moment",
+    "hero_subheadline": "Explore our latest camera collection",
+    "cta_text": "Discover Now"
+  }
+}

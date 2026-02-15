@@ -1,0 +1,32 @@
+{
+  "brand_personality": "Trendy and Innovative",
+  "theme": {
+    "primary_color": "#8e24aa",
+    "secondary_color": "#4caf50",
+    "bg_color": "#f7f7f7",
+    "text_color": "#333333",
+    "font_family": "Montserrat",
+    "border_radius": "10px",
+    "card_shadow": "0 2px 4px rgba(0, 0, 0, 0.1)",
+    "button_style": "rounded"
+  },
+  "layout": {
+    "type": "ecommerce",
+    "navbar_style": "solid",
+    "hero_style": "split-screen",
+    "product_card_style": "overlay",
+    "grid_columns": 3
+  },
+  "hero_image": "https://source.unsplash.com/1600x900/?mobile-phones-technology-innovation",
+  "sections_order": [
+    "hero",
+    "featured_products",
+    "about",
+    "footer"
+  ],
+  "content": {
+    "hero_headline": "Experience the Future of Mobile",
+    "hero_subheadline": "Discover the latest smartphones and accessories",
+    "cta_text": "Explore Now"
+  }
+}

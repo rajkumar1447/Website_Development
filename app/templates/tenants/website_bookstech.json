@@ -1,0 +1,31 @@
+{
+  "brand_personality": "Innovative and Curious",
+  "theme": {
+    "primary_color": "#8e44ad",
+    "secondary_color": "#2ecc71",
+    "bg_color": "#f7f7f7",
+    "text_color": "#333333",
+    "font_family": "Montserrat, sans-serif",
+    "border_radius": "10px",
+    "card_shadow": "0 0 10px rgba(0, 0, 0, 0.1)",
+    "button_style": "rounded"
+  },
+  "layout": {
+    "type": "custom",
+    "navbar_style": "solid",
+    "hero_style": "split-screen",
+    "product_card_style": "overlay",
+    "grid_columns": 3
+  },
+  "hero_image": "https://source.unsplash.com/1600x900/?education,books,learning",
+  "sections_order": [
+    "hero",
+    "featured_products",
+    "footer"
+  ],
+  "content": {
+    "hero_headline": "Unlock Your Potential",
+    "hero_subheadline": "Discover the latest educational books and learn from the experts",
+    "cta_text": "Start Exploring"
+  }
+}

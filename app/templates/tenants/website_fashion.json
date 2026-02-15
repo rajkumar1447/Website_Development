@@ -1,0 +1,30 @@
+{
+  "brand_personality": "bold",
+  "theme": {
+    "primary_color": "#757e0e",
+    "secondary_color": "#1a417d",
+    "bg_color": "#ffffff",
+    "text_color": "#111111",
+    "font_family": "Poppins",
+    "border_radius": "rounded-xl",
+    "card_shadow": "shadow-md",
+    "button_style": ""
+  },
+  "layout": {
+    "type": "split",
+    "navbar_style": "transparent",
+    "hero_style": "split-screen",
+    "product_card_style": "classic",
+    "grid_columns": 5
+  },
+  "sections_order": [
+    "hero",
+    "featured_products",
+    "footer"
+  ],
+  "content": {
+    "hero_headline": "Discover Fashion",
+    "hero_subheadline": "Premium Men's Wear Collection",
+    "cta_text": "Explore"
+  }
+}
