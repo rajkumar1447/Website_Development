@@ -30,7 +30,7 @@ command to run the application: uvicorn app.main:app --reload --host 0.0.0.0 --p
 # Application Overview & Testing Instructions:
 
 Step 1: Open Website Builder
-    http://127.0.0.1:8000
+    http://localhost:8000/
 
 Step 2: Enter:
 
@@ -58,3 +58,6 @@ Step 3: Click "Create Website"
 
 
 DEMO VIDEOS LINK: https://drive.google.com/drive/folders/1txjMJ4JbpzzAHMiuzZTrEjoxEzzpsiXW?usp=sharing
+
+
+<!-- gemini-3-flash-preview -->

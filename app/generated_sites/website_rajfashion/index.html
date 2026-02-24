@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RajFashion | Modern Elegance</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.0/umd/lucide.min.js"></script>
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <div class="logo" onclick="router.navigate('home')">RAJ<span>FASHION</span></div>
+            <nav>
+                <ul class="nav-links">
+                    <li onclick="router.navigate('plp')">Shop</li>
+                    <li onclick="router.navigate('wishlist')">Wishlist</li>
+                    <li class="cart-icon-wrapper" onclick="router.navigate('cart')">
+                        Cart
+                        <span id="cart-count" class="badge">0</span>
+                    </li>
+                    <li id="auth-nav" onclick="router.navigate('login')">Login</li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="app-root">
+        <!-- Dynamic Content Injected Here -->
+    </main>
+
+    <div id="toast-container"></div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 RajFashion. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

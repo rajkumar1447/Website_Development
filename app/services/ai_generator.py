@@ -1,195 +1,214 @@
-# Import Necessary Libraries.
 import os
-import json
 import re
-import random
-from typing import Dict
-from openai import OpenAI
 from dotenv import load_dotenv
+import google.generativeai as genai
+import json
 
 load_dotenv()
 
-
 class WebsiteGenerator:
-    def __init__(self):
-        self.model = "llama-3.3-70b-versatile"
 
-        api_key = os.getenv("GROQ_API_KEY")
+    def __init__(self):
+        api_key = os.getenv("GOOGLE_API_KEY")
 
         if not api_key:
-            raise RuntimeError("GROQ_API_KEY not set in environment")
+            raise RuntimeError("GOOGLE_API_KEY not set")
 
-        self.client = OpenAI(
-            api_key=api_key,
-            base_url="https://api.groq.com/openai/v1"
-        )
+        genai.configure(api_key=api_key)
 
-    # Function to extract the json
-    def extract_json(self, text: str) -> str:
-        match = re.search(r"\{.*\}", text, re.DOTALL)
-        if not match:
-            raise ValueError("No JSON found in AI response")
-        return match.group(0)
+        self.model = genai.GenerativeModel("gemini-3-flash-preview")
 
+    def clean_code(self, text):
+        return re.sub(r"```.*?\n|```", "", text, flags=re.DOTALL).strip()
 
-    # Function to call the AI to generate.
-    def call_ai(self, prompt: str) -> str:
-        response = self.client.chat.completions.create(
-            model=self.model,
-            messages=[
-                {
-                    "role": "system",
-                    "content": "You generate ONLY strict JSON. No explanations. No markdown."
-                },
-                {"role": "user", "content": prompt}
-            ],
-            temperature=1.0  # More randomness
-        )
+    def extract_json(self, text):
+        try:
+            match = re.search(r'\{.*\}', text, re.DOTALL)
+            if match:
+                return match.group(0)
+            return "{}"
+        except:
+            return "{}"
+    
+    def generate_code(self, prompt: str) -> str:
+        for _ in range(2):
+            try:
+                response = self.model.generate_content(prompt)
 
-        return response.choices[0].message.content.strip()
+                if hasattr(response, "text") and response.text:
+                    return self.clean_code(response.text)
 
+                if response.candidates:
+                    parts = response.candidates[0].content.parts
+                    text = "".join([p.text for p in parts if hasattr(p, "text")])
+                    return self.clean_code(text)
 
-    # Function to validate the config file
-    def validate_config(self, config: Dict) -> Dict:
+            except Exception as e:
+                print("Gemini Error:", str(e))
 
-        allowed_hero = ["centered", "left-image", "split-screen"]
-        allowed_cards = ["classic", "overlay", "minimal"]
-        allowed_navbar = ["transparent", "solid", "centered"]
+        return ""
 
-        if config["layout"]["hero_style"] not in allowed_hero:
-            config["layout"]["hero_style"] = random.choice(allowed_hero)
-
-        if config["layout"]["product_card_style"] not in allowed_cards:
-            config["layout"]["product_card_style"] = random.choice(allowed_cards)
-
-        if config["layout"]["navbar_style"] not in allowed_navbar:
-            config["layout"]["navbar_style"] = random.choice(allowed_navbar)
-
-        config["layout"]["grid_columns"] = random.randint(2, 5)
-
-        return config
-
-    # Function to do the fallback if the AI not available.
-    def random_fallback(self, website_title, subcategory):
-
-        personalities = ["luxury", "minimal", "tech", "playful", "bold"]
-        hero_styles = ["centered", "left-image", "split-screen"]
-        card_styles = ["classic", "overlay", "minimal"]
-        navbar_styles = ["transparent", "solid", "centered"]
-        fonts = ["Inter", "Poppins", "Playfair Display", "Montserrat", "Orbitron"]
-
-        return {
-            "brand_personality": random.choice(personalities),
-            "theme": {
-                "primary_color": f"#{random.randint(0, 0xFFFFFF):06x}",
-                "secondary_color": f"#{random.randint(0, 0xFFFFFF):06x}",
-                "bg_color": "#ffffff",
-                "text_color": "#111111",
-                "font_family": random.choice(fonts),
-                "border_radius": random.choice(["rounded-xl", "rounded-2xl", "rounded-none"]),
-                "card_shadow": random.choice(["shadow-md", "shadow-lg", "shadow-sm"]),
-                "button_style": ""
-            },
-            "layout": {
-                "type": random.choice(["modern", "split", "cards", "sidebar"]),
-                "navbar_style": random.choice(navbar_styles),
-                "hero_style": random.choice(hero_styles),
-                "product_card_style": random.choice(card_styles),
-                "grid_columns": random.randint(2, 5)
-            },
-            "sections_order": [
-                "hero",
-                "featured_products",
-                "footer"
-            ],
-            "content": {
-                "hero_headline": f"Discover {website_title}",
-                "hero_subheadline": f"Premium {subcategory} Collection",
-                "cta_text": random.choice(["Shop Now", "Explore", "Buy Today"])
-            }
-        }
-
-
-    # Function to generate the config file.
-    def generate_website_config(self, website_title: str, category: str, subcategory: str) -> Dict:
-
-        random_seed = os.urandom(4).hex()
-
+    def generate_full_application(self, slug, title, category):
         prompt = f"""
-        Random Seed: {random_seed}
+        You are the ecommerce website creator. Create an ecommerce applicatiom for modern look and design.
+        its should cover all ecom flows like 
+        - Home page
+        - Product Listing Page (PLP)
+        - Product Detail Page (PDP)
+        - Add to Cart
+        - Wishlist
+        - Checkout
+        
+        Website: {title}
+        Slug: {slug}
+        Website Variable: "website" (used as path param in APIs)
 
-        Create a completely unique ecommerce website configuration.
+        ----------------------------------------
+        BACKEND API FORMAT (USE EXACTLY)
+        ----------------------------------------
 
-        Website Name: {website_title}
-        Category: {category}
-        Subcategory: {subcategory}
-
-        Requirements:
-        - Make this design VERY different from common templates
-        - Use bold or unusual color combinations
-        - Use different Google Fonts
-        - Randomize grid columns between 2 and 5
-        - Choose different hero style, card style, navbar style
-
-        IMPORTANT:
-        - Generate a UNIQUE hero_image URL relevant to the category, subcategory, and brand personality
-
-
-        Allowed values:
-        hero_style: centered, left-image, split-screen
-        product_card_style: classic, overlay, minimal
-        navbar_style: transparent, solid, centered
-
-        Return STRICT JSON only with this structure:
-
-        {{
-        "brand_personality": "",
-        "theme": {{
-            "primary_color": "",
-            "secondary_color": "",
-            "bg_color": "",
-            "text_color": "",
-            "font_family": "",
-            "border_radius": "",
-            "card_shadow": "",
-            "button_style": ""
-        }},
-        "layout": {{
-            "type": "",
-            "navbar_style": "",
-            "hero_style": "",
-            "product_card_style": "",
-            "grid_columns": 3
-        }},
-        "hero_image": "",
-        "sections_order": [
-            "hero",
-            "featured_products",
-            "footer"
-        ],
-        "content": {{
-            "hero_headline": "",
-            "hero_subheadline": "",
-            "cta_text": ""
+        1. Products:
+        GET    /api/{{website}}/products
+        Response: {{
+            "success": true,
+            "website": "...",
+            "total_products": 10,
+            "products": [
+                {{
+                    "id": 1,
+                    "name": "...",
+                    "title": "...",
+                    "mrp": 0,
+                    "special_price": 0,
+                    "stock_count": 0,
+                    "stock_status": "...",
+                    "image_url": "...",
+                    "created_at": "..."
+                }}
+            ]
         }}
+
+        GET    /api/{{website}}/product/{{product_id}}
+        Response: {{
+            "product": 
+            {{                     
+                "id": 1,
+                "name": "...",
+                "title": "...",
+                "mrp": 0,
+                "special_price": 0,
+                "stock_count": 0,
+                "stock_status": "...",
+                "image_url": "...",
+                "created_at": "..."
+            }}
+        }}
+
+        2. Cart:
+        GET    /api/{{website}}/cart
+        Response: {{
+            "cart": [
+                {{
+                    "cart_id": 1,
+                    "product_id": 1,
+                    "quantity": 1,
+                    "added_date": "...",
+                    "product": {{
+                        "title": "...",
+                        "price": 0,
+                        "image": "..."
+                    }}
+                }}
+            ],
+            "total_items": 1,
+            "total_price": 100,
+            "message": "..."
+        }}
+
+        POST   /api/{{website}}/cart/{{product_id}}
+        DELETE /api/{{website}}/cart/{{product_id}}
+        Response: {{ "success": true, "message": "...", "product_id": 1 }}
+
+        3. Wishlist:
+        GET    /api/{{website}}/wishlist
+        POST   /api/{{website}}/wishlist/{{product_id}}
+        DELETE /api/{{website}}/wishlist/{{product_id}}
+        Response (GET): {{
+            "wishlist": [ ...same structure as cart... ],
+            "total_items": 1,
+            "message": "..."
+        }}
+        Response (POST/DELETE): {{ "success": true, "message": "...", "product_id": 1 }}
+
+        4. Checkout:
+        POST   /api/{{website}}/checkout
+        Response: {{
+            "success": true,
+            "message": "Order placed successfully!",
+            "order": {{
+                "order_id": "...",
+                "items": [{{ "product_id": 1, "title": "...", "quantity": 1, "price": 0, "total": 0 }}],
+                "subtotal": 0,
+                "tax_gst": 0,
+                "grand_total": 0,
+                "status": "confirmed",
+                "timestamp": "..."
+            }}
+        }}
+
+        ### 6. USER AUTH FLOW
+        Before placing an order (checkout), the user must be registered and logged in:
+
+        1. Registration:
+        POST /api/{{website}}/register
+        Request body: {{
+            "name": "...",
+            "email": "...",
+            "password": "..."
+        }}
+        Response: {{
+            "success": true,
+            "message": "User registered successfully"
+        }}
+
+        2. Login:
+        POST /api/{{website}}/login
+        Request body: {{
+            "email": "...",
+            "password": "..."
+        }}
+        Response: {{
+            "success": true,
+            "user_id": 1,
+            "message": "Login successful"
+        }}
+
+
+
+        ### 5. OUTPUT FORMAT
+        Return ONLY a valid JSON object. No prose. No markdown blocks outside the JSON values.
+        {{
+          "index.html": "...",
+          "script.js": "...",
+          "styles.css": "..."
         }}
         """
 
+        response = self.generate_code(prompt)
+
+        if not response:
+            print("EMPTY AI RESPONSE")
+            return {"files": {}}
+
+        cleaned = self.extract_json(response)
+
         try:
-            ai_raw = self.call_ai(prompt)
-            print("AI RAW RESPONSE:\n", ai_raw)
-
-            ai_json = self.extract_json(ai_raw)
-            config = json.loads(ai_json)
-
-            config = self.validate_config(config)
-
-            return config
-
+            parsed = json.loads(cleaned)
+            return {"files": parsed}
         except Exception as e:
-            print("AI FAILED → Using structural random fallback:", e)
-            return self.random_fallback(website_title, subcategory)
+            print("JSON ERROR:", e)
+            print("RAW:", response)
+            return {"files": {}}
+        
 
-
-# Singleton
 ai_generator = WebsiteGenerator()

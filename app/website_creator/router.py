@@ -72,18 +72,29 @@ def create_website(request: CreateWebsiteRequest, master_db=Depends(get_master_d
     seed_tenant_data(tenant_db, request.subcategory_id)
 
     # Generate AI config
-    config = ai_generator.generate_website_config(
+    app_data = ai_generator.generate_full_application(
+        slug,
         request.website_title,
-        category_name,
-        subcategory_name
+        category_name
     )
 
     base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    config_dir = os.path.join(base_dir, "templates", "tenants")
-    os.makedirs(config_dir, exist_ok=True)
+    sites_dir = os.path.join(base_dir, "generated_sites", slug)
 
-    with open(os.path.join(config_dir, f"{slug}.json"), "w") as f:
-        json.dump(config, f, indent=2)
+    os.makedirs(sites_dir, exist_ok=True)
+
+    if not app_data or "files" not in app_data:
+        raise HTTPException(
+            status_code=500,
+            detail=f"AI failed: {app_data}"
+        )
+
+    for filename, filecontent in app_data["files"].items():
+        file_path = os.path.join(sites_dir, filename)
+
+        with open(file_path, "w", encoding="utf-8") as f:
+            f.write(filecontent or "")
+
 
     # Insert into master DB
     master_db.execute(
@@ -94,5 +105,13 @@ def create_website(request: CreateWebsiteRequest, master_db=Depends(get_master_d
 
     return {
         "success": True,
-        "website_url": f"/{slug}/"
+        "message": "Website generated successfully!",
+        "website_url": f"/sites/{slug}/index.html"
+    }
+
+@router.get("/")
+def builder_home():
+    return {
+        "service": "Website Builder API",
+        "status": "running"
     }

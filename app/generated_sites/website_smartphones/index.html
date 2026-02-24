@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPhones | Premium Mobile Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo" onclick="router.navigate('home')">Smart<span>Phones</span></div>
+            <ul class="nav-links">
+                <li onclick="router.navigate('home')">Home</li>
+                <li onclick="router.navigate('plp')">Shop</li>
+                <li onclick="router.navigate('wishlist')"><i class="far fa-heart"></i></li>
+                <li onclick="router.navigate('cart')" class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count">0</span>
+                </li>
+                <li id="auth-link" onclick="router.navigate('login')">Login</li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="app">
+        <!-- Dynamic content injected here -->
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 SmartPhones. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

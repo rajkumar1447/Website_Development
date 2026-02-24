@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPhones2 | Modern Mobile Shop</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo" onclick="navigateTo('home')">SmartPhones<span>2</span></a>
+            <div class="nav-links">
+                <a href="#" onclick="navigateTo('products')">Store</a>
+                <a href="#" class="nav-icon" onclick="navigateTo('wishlist')">
+                    <i class="fa-regular fa-heart"></i>
+                    <span id="wishlist-count" class="badge">0</span>
+                </a>
+                <a href="#" class="nav-icon" onclick="navigateTo('cart')">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-count" class="badge">0</span>
+                </a>
+                <button id="auth-btn" class="btn-outline" onclick="openAuthModal()">Login</button>
+            </div>
+        </div>
+    </nav>
+
+    <main id="app-content">
+        <!-- Dynamic Content Injected Here -->
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2023 SmartPhones2. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAuthModal()">&times;</span>
+            <div id="auth-forms">
+                <div id="login-form-div">
+                    <h2>Login</h2>
+                    <input type="email" id="login-email" placeholder="Email">
+                    <input type="password" id="login-password" placeholder="Password">
+                    <button class="btn-primary" onclick="handleLogin()">Sign In</button>
+                    <p>Don't have an account? <a href="#" onclick="toggleAuth()">Register</a></p>
+                </div>
+                <div id="register-form-div" class="hidden">
+                    <h2>Register</h2>
+                    <input type="text" id="reg-name" placeholder="Full Name">
+                    <input type="email" id="reg-email" placeholder="Email">
+                    <input type="password" id="reg-password" placeholder="Password">
+                    <button class="btn-primary" onclick="handleRegister()">Sign Up</button>
+                    <p>Already have an account? <a href="#" onclick="toggleAuth()">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

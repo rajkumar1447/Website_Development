@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartPhones3 | Premium Mobile Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="logo" onclick="navigateTo('home')">SmartPhones<span>3</span></a>
+            <ul class="nav-links">
+                <li><a href="#" onclick="navigateTo('home')">Home</a></li>
+                <li><a href="#" onclick="navigateTo('plp')">Shop</a></li>
+            </ul>
+            <div class="nav-icons">
+                <a href="#" onclick="navigateTo('wishlist')" class="icon-btn">
+                    <i class="fa-regular fa-heart"></i>
+                    <span id="wishlist-count" class="badge">0</span>
+                </a>
+                <a href="#" onclick="navigateTo('cart')" class="icon-btn">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span id="cart-count" class="badge">0</span>
+                </a>
+                <div id="auth-section">
+                    <button class="btn-outline" onclick="navigateTo('login')">Login</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main id="app-content">
+        <!-- Content dynamically injected here -->
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2023 SmartPhones3. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

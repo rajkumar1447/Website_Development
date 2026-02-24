@@ -42,7 +42,7 @@
 
     <script>
         // Load categories
-        fetch('/website-builder/categories')
+        fetch('/api/website-builder/categories')
             .then(r => r.json())
             .then(data => {
                 const select = document.getElementById('categorySelect');
@@ -63,7 +63,7 @@
             createBtn.disabled = true;
             
             if (catId) {
-                fetch(`/website-builder/subcategories/${catId}`)
+                fetch(`/api/website-builder/subcategories/${catId}`)
                     .then(r => r.json())
                     .then(data => {
                         data.subcategories.forEach(sub => {
@@ -99,7 +99,8 @@
             status.innerHTML = '<div class="bg-blue-100 text-blue-800 p-4 rounded-xl">Creating website...</div>';
             
             try {
-                const response = await fetch('/website-builder/create-website', {
+                const response = await fetch('/api/website-builder/create-website', {
+
                     method: 'POST',
                     headers: {'Content-Type': 'application/json'},
                     body: JSON.stringify(data)
